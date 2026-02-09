@@ -1,9 +1,9 @@
 {
     "Name": "Testing",
     "Version": 6,
-    "Deleted": true,
+    "Deleted": false,
     "Controller": {
-        "name": "Loopback",
+        "name": "GRBL",
         "args": null
     },
     "GcodeProcessors": {

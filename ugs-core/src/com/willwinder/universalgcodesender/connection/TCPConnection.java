@@ -57,8 +57,11 @@ public class TCPConnection extends AbstractConnection implements Runnable, Conne
     @Override
     public void setUri(String uri) {
         try {
-            host = StringUtils.substringBetween(uri, ConnectionDriver.TCP.getProtocol(), ":");
-            port = Integer.parseInt(StringUtils.substringAfterLast(uri, ":"));
+            // URI format: tcp://host:port:baud - we need host and port, ignoring baud
+            String withoutProtocol = StringUtils.substringAfter(uri, ConnectionDriver.TCP.getProtocol());
+            String[] parts = withoutProtocol.split(":");
+            host = parts[0];
+            port = Integer.parseInt(parts[1]);
         } catch (Exception e) {
             throw new ConnectionException("Couldn't parse connection string " + uri, e);
         }

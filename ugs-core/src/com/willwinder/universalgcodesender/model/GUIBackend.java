@@ -762,8 +762,9 @@ public class GUIBackend implements BackendAPI {
         } catch (Exception e) {
             disconnect();
             logger.log(Level.INFO, "Exception in openCommConnection.", e);
+            String errorMsg = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
             throw new Exception(Localization.getString("mainWindow.error.connection")
-                    + ": " + e.getMessage(), e);
+                    + ": " + errorMsg, e);
         }
         return connected;
     }

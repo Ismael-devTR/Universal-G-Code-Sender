@@ -86,7 +86,8 @@ public class WSConnection  extends AbstractConnection implements Connection  {
             WebSocketContainer container = ContainerProvider.getWebSocketContainer();
             container.connectToServer(this, uri);
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            String msg = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
+            throw new ConnectionException("Could not connect to WebSocket " + uri + ": " + msg, e);
         }
         return true;
     }

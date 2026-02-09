@@ -1,7 +1,7 @@
 {
     "Name": "Testing (Delay)",
     "Version": 6,
-    "Deleted": true,
+    "Deleted": false,
     "Controller": {
         "name": "Loopback_Slow",
         "args": null

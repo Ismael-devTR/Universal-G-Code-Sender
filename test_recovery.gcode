@@ -1,0 +1,118 @@
+; Test file for Job Recovery Feature
+; This file has 100 lines of simple movements
+; Enough to test checkpoint saving (every 10 lines)
+
+G21 ; Set units to mm
+G90 ; Absolute positioning
+G0 Z5 ; Safety height
+
+; Square pattern - repeated 20 times to get 100+ lines
+; Pattern 1
+G0 X0 Y0
+G1 X10 Y0 F500
+G1 X10 Y10
+G1 X0 Y10
+G1 X0 Y0
+
+; Pattern 2
+G0 X20 Y0
+G1 X30 Y0 F500
+G1 X30 Y10
+G1 X20 Y10
+G1 X20 Y0
+
+; Pattern 3
+G0 X40 Y0
+G1 X50 Y0 F500
+G1 X50 Y10
+G1 X40 Y10
+G1 X40 Y0
+
+; Pattern 4
+G0 X60 Y0
+G1 X70 Y0 F500
+G1 X70 Y10
+G1 X60 Y10
+G1 X60 Y0
+
+; Pattern 5
+G0 X80 Y0
+G1 X90 Y0 F500
+G1 X90 Y10
+G1 X80 Y10
+G1 X80 Y0
+
+; Pattern 6
+G0 X0 Y20
+G1 X10 Y20 F500
+G1 X10 Y30
+G1 X0 Y30
+G1 X0 Y20
+
+; Pattern 7
+G0 X20 Y20
+G1 X30 Y20 F500
+G1 X30 Y30
+G1 X20 Y30
+G1 X20 Y20
+
+; Pattern 8
+G0 X40 Y20
+G1 X50 Y20 F500
+G1 X50 Y30
+G1 X40 Y30
+G1 X40 Y20
+
+; Pattern 9
+G0 X60 Y20
+G1 X70 Y20 F500
+G1 X70 Y30
+G1 X60 Y30
+G1 X60 Y20
+
+; Pattern 10
+G0 X80 Y20
+G1 X90 Y20 F500
+G1 X90 Y30
+G1 X80 Y30
+G1 X80 Y20
+
+; Pattern 11
+G0 X0 Y40
+G1 X10 Y40 F500
+G1 X10 Y50
+G1 X0 Y50
+G1 X0 Y40
+
+; Pattern 12
+G0 X20 Y40
+G1 X30 Y40 F500
+G1 X30 Y50
+G1 X20 Y50
+G1 X20 Y40
+
+; Pattern 13
+G0 X40 Y40
+G1 X50 Y40 F500
+G1 X50 Y50
+G1 X40 Y50
+G1 X40 Y40
+
+; Pattern 14
+G0 X60 Y40
+G1 X70 Y40 F500
+G1 X70 Y50
+G1 X60 Y50
+G1 X60 Y40
+
+; Pattern 15
+G0 X80 Y40
+G1 X90 Y40 F500
+G1 X90 Y50
+G1 X80 Y50
+G1 X80 Y40
+
+; Return to origin
+G0 Z5
+G0 X0 Y0
+M30 ; End program

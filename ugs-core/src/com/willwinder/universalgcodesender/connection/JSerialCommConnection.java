@@ -67,7 +67,16 @@ public class JSerialCommConnection extends AbstractConnection implements SerialP
             throw new ConnectionException("Can not connect, serial port is already open");
         }
 
-        return serialPort.openPort();
+        try {
+            if (!serialPort.openPort()) {
+                throw new ConnectionException("Could not open serial port " + serialPort.getSystemPortName());
+            }
+        } catch (ConnectionException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new ConnectionException("Could not open serial port " + serialPort.getSystemPortName() + ": " + e.getMessage(), e);
+        }
+        return true;
     }
 
     private void initSerialPort(String name, int baud) throws Exception {
